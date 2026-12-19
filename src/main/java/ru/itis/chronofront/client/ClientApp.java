@@ -18,12 +18,13 @@ import ru.itis.chronofront.client.render.UnitSprites;
 import ru.itis.chronofront.common.Team;
 import ru.itis.chronofront.common.Unit;
 import ru.itis.chronofront.common.UnitState;
+import ru.itis.chronofront.server.GameWorld;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+
+
+import static ru.itis.chronofront.common.GameConfig.*;
 
 
 public class ClientApp extends Application {
@@ -31,25 +32,11 @@ public class ClientApp extends Application {
     private static final int WIDTH = 960;
     private static final int HEIGHT = 540;
 
-    private static final int WORLD_WIDTH = 1920;
     private static final int GROUND_Y = 460;
     private static final int SCALE = 2;
 
-    private static final int BLUE_BASE_X = 10;
-    private static final int RED_BASE_X = WORLD_WIDTH - 10 - 96 * SCALE;
-
-    private static final int START_X = BLUE_BASE_X + 96 * SCALE;
-
     private static final int CAMERA_SPEED = 600;
 
-    private static final int SPEED = 60;
-    private static final int ATTACK_RANGE = 40;
-    private static final int SPACING = 30;
-    private static final int DAMAGE = 20;
-    private static final double ATTACK_COOLDOWN = 0.5;
-    private static final double CORPSE_TIME = 1.5;
-
-    private static final int MAX_HP = 100;
     private static final int HP_BAR_WIDTH = 30;
     private static final int HP_BAR_HEIGHT = 4;
 
@@ -69,8 +56,8 @@ public class ClientApp extends Application {
     private UnitSprites blueHoplite;
     private UnitSprites redHoplite;
 
-    private List<Unit> units = new ArrayList<>();
-    private long nextUnitId = 1;
+    private GameWorld gameWorld = new GameWorld();
+
 
     @Override
     public void start(Stage primaryStage) throws Exception {
@@ -98,24 +85,10 @@ public class ClientApp extends Application {
                 rightPressed = true;
             }
             if (event.getCode() == KeyCode.DIGIT1) {
-                units.add(Unit.builder()
-                        .id(nextUnitId++)
-                        .team(Team.BLUE)
-                        .x(START_X)
-                        .hp(MAX_HP)
-                        .state(UnitState.WALK)
-                        .stateTime(0)
-                        .build());
+                gameWorld.spawnUnit(Team.BLUE);
             }
             if (event.getCode() == KeyCode.DIGIT2) {
-                units.add(Unit.builder()
-                        .id(nextUnitId++)
-                        .team(Team.RED)
-                        .x(RED_BASE_X)
-                        .hp(MAX_HP)
-                        .state(UnitState.WALK)
-                        .stateTime(0)
-                        .build());
+                gameWorld.spawnUnit(Team.RED);
             }
         });
 
@@ -167,37 +140,9 @@ public class ClientApp extends Application {
         if (cameraX > WORLD_WIDTH - WIDTH) {
             cameraX = WORLD_WIDTH - WIDTH;
         }
+        gameWorld.update(dt);
 
 
-        for (Unit unit : units) {
-            unit.setStateTime(unit.getStateTime() + dt);
-            if (unit.getState() == UnitState.DEAD) continue;
-            Unit enemyTarget = findEnemyAhead(unit).orElse(null);
-            if (enemyTarget != null && Math.abs(unit.getX() - enemyTarget.getX()) <= ATTACK_RANGE) {
-                unit.setState(UnitState.ATTACK);
-                unit.setAttackTimer(unit.getAttackTimer() - dt);
-                if (unit.getAttackTimer() <= 0) {
-                    enemyTarget.setHp(enemyTarget.getHp() - DAMAGE);
-                    unit.setAttackTimer(ATTACK_COOLDOWN);
-                }
-            } else {
-                unit.setState(UnitState.WALK);
-                Unit ally = findAllyAhead(unit).orElse(null);
-                if (ally == null || Math.abs(unit.getX() - ally.getX()) > SPACING) {
-                    unit.setX(unit.getX() + SPEED * unit.getTeam().getDirection() * dt);
-                }
-            }
-        }
-        for (Unit unit : units) {
-            if (unit.getHp() <= 0) {
-                unit.setState(UnitState.DEAD);
-            }
-        }
-        units.removeIf(unit ->
-                (unit.getTeam() == Team.RED && unit.getX() < START_X) ||
-                        (unit.getTeam() == Team.BLUE && unit.getX() > RED_BASE_X) ||
-                        (unit.getState() == UnitState.DEAD && unit.getStateTime() > CORPSE_TIME)
-        );
     }
 
     private void renderScene(GraphicsContext gc) {
@@ -207,7 +152,7 @@ public class ClientApp extends Application {
         drawMirrored(gc);
         gc.drawImage(base, 0, 0, 96, 96, BLUE_BASE_X, GROUND_Y - 93 * SCALE, 96 * SCALE, 96 * SCALE);
 
-        for (Unit unit : units) {
+        for (Unit unit : gameWorld.getUnits()) {
 
             UnitSprites unitSprites = unit.getTeam() == Team.RED ? redHoplite : blueHoplite;
             SpriteAnimation spriteAnimation = unitSprites.get(unit.getState());
@@ -257,30 +202,5 @@ public class ClientApp extends Application {
     }
 
 
-    private Optional<Unit> findEnemyAhead(Unit unit) {
-        Unit resultUnit = null;
-        for (Unit other : units) {
-            if (unit.getTeam() == other.getTeam() || unit == other || other.getState() == UnitState.DEAD || ((other.getX() - unit.getX()) * unit.getTeam().getDirection() <= 0)) {
-                continue;
-            }
 
-            if (resultUnit == null || Math.abs(unit.getX() - other.getX()) <= Math.abs(unit.getX() - resultUnit.getX())) {
-                resultUnit = other;
-            }
-        }
-        return Optional.ofNullable(resultUnit);
-    }
-
-    private Optional<Unit> findAllyAhead(Unit unit) {
-        Unit resultUnit = null;
-        for (Unit other : units) {
-            if (unit.getTeam() != other.getTeam() || unit == other || other.getState() == UnitState.DEAD || ((other.getX() - unit.getX()) * unit.getTeam().getDirection() <= 0)) {
-                continue;
-            }
-            if (resultUnit == null || Math.abs(unit.getX() - other.getX()) < Math.abs(unit.getX() - resultUnit.getX())) {
-                resultUnit = other;
-            }
-        }
-        return Optional.ofNullable(resultUnit);
-    }
 }
