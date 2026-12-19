@@ -43,8 +43,23 @@ public class GameRenderer {
     }
 
     public void render(GraphicsContext gc, List<Unit> units, double cameraX) {
-        drawScene(gc);
+        double width = gc.getCanvas().getWidth();
+        double height = gc.getCanvas().getHeight();
+        double k = Math.min(width / WIDTH, height / HEIGHT);
+        double offsetX = (width - WIDTH * k) / 2;
+        double offsetY = (height - HEIGHT * k) / 2;
+
+        gc.setFill(Color.BLACK);
+        gc.fillRect(0, 0, width, height);
+
         gc.save();
+        gc.translate(offsetX, offsetY);
+        gc.scale(k, k);
+        gc.beginPath();
+        gc.rect(0, 0, WIDTH, HEIGHT);
+        gc.clip();
+
+        drawScene(gc);
         gc.translate(-cameraX, 0);
         drawMirrored(gc);
         gc.drawImage(base, 0, 0, 96, 96, BLUE_BASE_X, GROUND_Y - 93 * SCALE, 96 * SCALE, 96 * SCALE);

@@ -33,8 +33,12 @@ public class ClientApp extends Application {
         Canvas canvas = new Canvas(WIDTH, HEIGHT);
         StackPane root = new StackPane(canvas);
         Scene scene = new Scene(root);
+        canvas.widthProperty().bind(scene.widthProperty());
+        canvas.heightProperty().bind(scene.heightProperty());
+        primaryStage.setMinWidth(640);
+        primaryStage.setMinHeight(360);
         primaryStage.setTitle("Chronofront");
-        primaryStage.setResizable(false);
+
         primaryStage.setScene(scene);
         primaryStage.show();
 
@@ -54,6 +58,9 @@ public class ClientApp extends Application {
             }
             if (event.getCode() == KeyCode.DIGIT2) {
                 gameWorld.spawnUnit(Team.RED);
+            }
+            if(event.getCode() == KeyCode.F11){
+                primaryStage.setFullScreen(!primaryStage.isFullScreen());
             }
         });
 
