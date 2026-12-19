@@ -1,0 +1,1136 @@
+{
+  "projectiles": {
+    "file": "projectiles.png",
+    "cell": 16,
+    "order": [
+      "arrow",
+      "musket_ball",
+      "cannonball",
+      "grenade",
+      "bullet",
+      "plasma"
+    ]
+  },
+  "units": [
+    {
+      "id": "hoplite",
+      "name": "Гоплит",
+      "age": "antiquity",
+      "ageName": "Античность",
+      "role": "пехота",
+      "files": {
+        "blue": "antiquity/hoplite_blue.png",
+        "red": "antiquity/hoplite_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "hit"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "archer",
+      "name": "Лучник",
+      "age": "antiquity",
+      "ageName": "Античность",
+      "role": "стрелок",
+      "files": {
+        "blue": "antiquity/archer_blue.png",
+        "red": "antiquity/archer_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        35,
+        30
+      ]
+    },
+    {
+      "id": "horse_archer",
+      "name": "Конный лучник",
+      "age": "antiquity",
+      "ageName": "Античность",
+      "role": "ударный",
+      "files": {
+        "blue": "antiquity/horse_archer_blue.png",
+        "red": "antiquity/horse_archer_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        36,
+        22
+      ]
+    },
+    {
+      "id": "chariot",
+      "name": "Колесница",
+      "age": "antiquity",
+      "ageName": "Античность",
+      "role": "техника",
+      "files": {
+        "blue": "antiquity/chariot_blue.png",
+        "red": "antiquity/chariot_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "hit"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "pikeman",
+      "name": "Пикинёр",
+      "age": "gunpowder",
+      "ageName": "Эпоха пороха",
+      "role": "пехота",
+      "files": {
+        "blue": "gunpowder/pikeman_blue.png",
+        "red": "gunpowder/pikeman_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "hit"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "musketeer",
+      "name": "Мушкетёр",
+      "age": "gunpowder",
+      "ageName": "Эпоха пороха",
+      "role": "стрелок",
+      "files": {
+        "blue": "gunpowder/musketeer_blue.png",
+        "red": "gunpowder/musketeer_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        39,
+        30
+      ]
+    },
+    {
+      "id": "grenadier",
+      "name": "Гренадер",
+      "age": "gunpowder",
+      "ageName": "Эпоха пороха",
+      "role": "ударный",
+      "files": {
+        "blue": "gunpowder/grenadier_blue.png",
+        "red": "gunpowder/grenadier_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        29,
+        23
+      ]
+    },
+    {
+      "id": "cannon",
+      "name": "Полевая пушка",
+      "age": "gunpowder",
+      "ageName": "Эпоха пороха",
+      "role": "техника",
+      "files": {
+        "blue": "gunpowder/cannon_blue.png",
+        "red": "gunpowder/cannon_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        42,
+        30
+      ]
+    },
+    {
+      "id": "stormtrooper",
+      "name": "Штурмовик",
+      "age": "industrial",
+      "ageName": "Индустриальная эпоха",
+      "role": "пехота",
+      "files": {
+        "blue": "industrial/stormtrooper_blue.png",
+        "red": "industrial/stormtrooper_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "hit"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "rifleman",
+      "name": "Стрелок",
+      "age": "industrial",
+      "ageName": "Индустриальная эпоха",
+      "role": "стрелок",
+      "files": {
+        "blue": "industrial/rifleman_blue.png",
+        "red": "industrial/rifleman_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        39,
+        30
+      ]
+    },
+    {
+      "id": "flamethrower",
+      "name": "Огнемётчик",
+      "age": "industrial",
+      "ageName": "Индустриальная эпоха",
+      "role": "ударный",
+      "files": {
+        "blue": "industrial/flamethrower_blue.png",
+        "red": "industrial/flamethrower_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "hit"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        35,
+        32
+      ]
+    },
+    {
+      "id": "armored_car",
+      "name": "Броневик",
+      "age": "industrial",
+      "ageName": "Индустриальная эпоха",
+      "role": "техника",
+      "files": {
+        "blue": "industrial/armored_car_blue.png",
+        "red": "industrial/armored_car_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        41,
+        23
+      ]
+    },
+    {
+      "id": "exo",
+      "name": "Экзобоец",
+      "age": "future",
+      "ageName": "Эпоха будущего",
+      "role": "пехота",
+      "files": {
+        "blue": "future/exo_blue.png",
+        "red": "future/exo_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "hit"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "plasma_trooper",
+      "name": "Плазмострелок",
+      "age": "future",
+      "ageName": "Эпоха будущего",
+      "role": "стрелок",
+      "files": {
+        "blue": "future/plasma_trooper_blue.png",
+        "red": "future/plasma_trooper_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        39,
+        30
+      ]
+    },
+    {
+      "id": "jet_trooper",
+      "name": "Реактивный штурмовик",
+      "age": "future",
+      "ageName": "Эпоха будущего",
+      "role": "ударный",
+      "files": {
+        "blue": "future/jet_trooper_blue.png",
+        "red": "future/jet_trooper_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        34,
+        27
+      ]
+    },
+    {
+      "id": "walker",
+      "name": "Шагоход",
+      "age": "future",
+      "ageName": "Эпоха будущего",
+      "role": "техника",
+      "files": {
+        "blue": "future/walker_blue.png",
+        "red": "future/walker_red.png"
+      },
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchorX": 24,
+      "footY": 46,
+      "animations": {
+        "walk": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 3,
+          "fps": 6,
+          "loop": true,
+          "eventFrame": 1,
+          "event": "fire"
+        },
+        "death": {
+          "row": 2,
+          "frames": 3,
+          "fps": 5,
+          "loop": false
+        }
+      },
+      "muzzle": [
+        44,
+        27
+      ]
+    }
+  ],
+  "bases": [
+    {
+      "age": "antiquity",
+      "ageName": "Античность",
+      "name": "Цитадель",
+      "files": {
+        "blue": "bases/antiquity_base_blue.png",
+        "red": "bases/antiquity_base_red.png"
+      },
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "states": [
+        "intact",
+        "damaged",
+        "heavy",
+        "destroyed"
+      ],
+      "footY": 93,
+      "turretSlots": [
+        [
+          30,
+          14
+        ],
+        [
+          54,
+          14
+        ],
+        [
+          80,
+          46
+        ]
+      ],
+      "gate": [
+        80,
+        93
+      ]
+    },
+    {
+      "age": "gunpowder",
+      "ageName": "Эпоха пороха",
+      "name": "Бастион",
+      "files": {
+        "blue": "bases/gunpowder_base_blue.png",
+        "red": "bases/gunpowder_base_red.png"
+      },
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "states": [
+        "intact",
+        "damaged",
+        "heavy",
+        "destroyed"
+      ],
+      "footY": 93,
+      "turretSlots": [
+        [
+          30,
+          16
+        ],
+        [
+          54,
+          16
+        ],
+        [
+          80,
+          58
+        ]
+      ],
+      "gate": [
+        80,
+        93
+      ]
+    },
+    {
+      "age": "industrial",
+      "ageName": "Индустриальная эпоха",
+      "name": "Укрепрайон",
+      "files": {
+        "blue": "bases/industrial_base_blue.png",
+        "red": "bases/industrial_base_red.png"
+      },
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "states": [
+        "intact",
+        "damaged",
+        "heavy",
+        "destroyed"
+      ],
+      "footY": 93,
+      "turretSlots": [
+        [
+          34,
+          27
+        ],
+        [
+          56,
+          27
+        ],
+        [
+          81,
+          62
+        ]
+      ],
+      "gate": [
+        81,
+        93
+      ]
+    },
+    {
+      "age": "future",
+      "ageName": "Эпоха будущего",
+      "name": "Цитадель-ядро",
+      "files": {
+        "blue": "bases/future_base_blue.png",
+        "red": "bases/future_base_red.png"
+      },
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "states": [
+        "intact",
+        "damaged",
+        "heavy",
+        "destroyed"
+      ],
+      "footY": 93,
+      "turretSlots": [
+        [
+          20,
+          28
+        ],
+        [
+          60,
+          28
+        ],
+        [
+          83,
+          58
+        ]
+      ],
+      "gate": [
+        83,
+        93
+      ]
+    }
+  ],
+  "turrets": [
+    {
+      "id": "scorpion",
+      "name": "Скорпион",
+      "age": "antiquity",
+      "kind": "rapid",
+      "files": {
+        "blue": "turrets/scorpion_blue.png",
+        "red": "turrets/scorpion_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        27,
+        19
+      ]
+    },
+    {
+      "id": "onager",
+      "name": "Онагр",
+      "age": "antiquity",
+      "kind": "splash",
+      "files": {
+        "blue": "turrets/onager_blue.png",
+        "red": "turrets/onager_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        22,
+        13
+      ]
+    },
+    {
+      "id": "ballista",
+      "name": "Баллиста",
+      "age": "antiquity",
+      "kind": "long",
+      "files": {
+        "blue": "turrets/ballista_blue.png",
+        "red": "turrets/ballista_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        31,
+        19
+      ]
+    },
+    {
+      "id": "falconet",
+      "name": "Фальконет",
+      "age": "gunpowder",
+      "kind": "rapid",
+      "files": {
+        "blue": "turrets/falconet_blue.png",
+        "red": "turrets/falconet_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        27,
+        17
+      ]
+    },
+    {
+      "id": "mortar",
+      "name": "Мортира",
+      "age": "gunpowder",
+      "kind": "splash",
+      "files": {
+        "blue": "turrets/mortar_blue.png",
+        "red": "turrets/mortar_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        24,
+        9
+      ]
+    },
+    {
+      "id": "culverin",
+      "name": "Кулеврина",
+      "age": "gunpowder",
+      "kind": "long",
+      "files": {
+        "blue": "turrets/culverin_blue.png",
+        "red": "turrets/culverin_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        30,
+        19
+      ]
+    },
+    {
+      "id": "machinegun",
+      "name": "Пулемёт",
+      "age": "industrial",
+      "kind": "rapid",
+      "files": {
+        "blue": "turrets/machinegun_blue.png",
+        "red": "turrets/machinegun_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        29,
+        20
+      ]
+    },
+    {
+      "id": "trench_mortar",
+      "name": "Миномёт",
+      "age": "industrial",
+      "kind": "splash",
+      "files": {
+        "blue": "turrets/trench_mortar_blue.png",
+        "red": "turrets/trench_mortar_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        23,
+        7
+      ]
+    },
+    {
+      "id": "field_gun",
+      "name": "Орудие",
+      "age": "industrial",
+      "kind": "long",
+      "files": {
+        "blue": "turrets/field_gun_blue.png",
+        "red": "turrets/field_gun_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        31,
+        20
+      ]
+    },
+    {
+      "id": "laser",
+      "name": "Лазер",
+      "age": "future",
+      "kind": "rapid",
+      "files": {
+        "blue": "turrets/laser_blue.png",
+        "red": "turrets/laser_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        29,
+        19
+      ]
+    },
+    {
+      "id": "rocket_pod",
+      "name": "Ракетная установка",
+      "age": "future",
+      "kind": "splash",
+      "files": {
+        "blue": "turrets/rocket_pod_blue.png",
+        "red": "turrets/rocket_pod_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        25,
+        11
+      ]
+    },
+    {
+      "id": "railgun",
+      "name": "Рейлган",
+      "age": "future",
+      "kind": "long",
+      "files": {
+        "blue": "turrets/railgun_blue.png",
+        "red": "turrets/railgun_red.png"
+      },
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        31
+      ],
+      "frames": [
+        "idle",
+        "aim",
+        "fire",
+        "recover"
+      ],
+      "fireFrame": 2,
+      "fps": 8,
+      "muzzle": [
+        31,
+        20
+      ]
+    }
+  ]
+}
