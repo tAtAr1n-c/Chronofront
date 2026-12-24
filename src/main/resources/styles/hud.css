@@ -1,0 +1,28 @@
+.unit-cards {
+    -fx-padding: 0 0 6 0;
+}
+
+.unit-card {
+    -fx-min-width: 72;
+    -fx-padding: 2 6 3 6;
+    -fx-background-color: rgba(28, 32, 40, 0.88);
+    -fx-background-radius: 6;
+    -fx-border-color: #4a5262;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+    -fx-text-fill: #ffd257;
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 0;
+    -fx-cursor: hand;
+}
+
+.unit-card:hover {
+    -fx-background-color: rgba(48, 55, 68, 0.95);
+    -fx-border-color: #3b82f6;
+}
+
+.unit-card:pressed {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+}

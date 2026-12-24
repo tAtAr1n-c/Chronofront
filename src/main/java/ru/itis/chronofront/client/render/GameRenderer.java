@@ -6,13 +6,17 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
+import ru.itis.chronofront.common.Base;
 import ru.itis.chronofront.common.Team;
 import ru.itis.chronofront.common.Unit;
 import ru.itis.chronofront.common.UnitState;
+import ru.itis.chronofront.common.UnitType;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 import static ru.itis.chronofront.common.GameConfig.*;
 
@@ -29,20 +33,29 @@ public class GameRenderer {
     private static final int UNIT_HEIGHT = 46;
     private static final int HP_BAR_OFFSET = 6;
 
+    private static final int BASE_HP_BAR_WIDTH = 160;
+    private static final int BASE_HP_BAR_HEIGHT = 10;
+    private static final int BASE_HP_BAR_Y = 254;
+
     private final Image base;
     private final Image redBase;
 
-    private final UnitSprites blueHoplite;
-    private final UnitSprites redHoplite;
+    private final EnumMap<UnitType, UnitSprites> blueHoplite;
+    private final EnumMap<UnitType, UnitSprites> redHoplite;
 
     public GameRenderer() {
-        blueHoplite = new UnitSprites(loadImage("/sprites/antiquity/hoplite_blue.png"));
-        redHoplite = new UnitSprites(loadImage("/sprites/antiquity/hoplite_red.png"));
+        blueHoplite = new EnumMap<>(UnitType.class);
+        redHoplite = new EnumMap<>(UnitType.class);
+        for(UnitType type : UnitType.values()){
+            String path = "/sprites/" + type.getAge().getFolder() + "/" + type.getSprite();
+            blueHoplite.put(type, new UnitSprites(loadImage(path + "_blue.png")));
+            redHoplite.put(type, new UnitSprites(loadImage(path + "_red.png")));
+        }
         base = loadImage("/sprites/bases/antiquity_base_blue.png");
         redBase = loadImage("/sprites/bases/antiquity_base_red.png");
     }
 
-    public void render(GraphicsContext gc, List<Unit> units, double cameraX) {
+    public void render(GraphicsContext gc, List<Unit> units, Base blue, Base red, double cameraX) {
         double width = gc.getCanvas().getWidth();
         double height = gc.getCanvas().getHeight();
         double k = Math.min(width / WIDTH, height / HEIGHT);
@@ -63,9 +76,11 @@ public class GameRenderer {
         gc.translate(-cameraX, 0);
         drawMirrored(gc);
         gc.drawImage(base, 0, 0, 96, 96, BLUE_BASE_X, GROUND_Y - 93 * SCALE, 96 * SCALE, 96 * SCALE);
+        drawBaseHpBar(gc, blue, BLUE_BASE_X);
+        drawBaseHpBar(gc, red, RED_BASE_X);
 
         for (Unit unit : units) {
-            UnitSprites unitSprites = unit.getTeam() == Team.RED ? redHoplite : blueHoplite;
+            UnitSprites unitSprites = (unit.getTeam() == Team.RED ? redHoplite : blueHoplite).get(unit.getType());
             SpriteAnimation spriteAnimation = unitSprites.get(unit.getState());
             spriteAnimation.draw(gc, unit.getStateTime(), unit.getX(), GROUND_Y, SCALE, unit.getTeam() == Team.RED);
             if (unit.getState() != UnitState.DEAD) {
@@ -74,6 +89,15 @@ public class GameRenderer {
         }
 
         gc.restore();
+    }
+
+    private void drawBaseHpBar(GraphicsContext gc, Base base, int baseX) {
+        double barX = baseX + (BASE_WIDTH - BASE_HP_BAR_WIDTH) / 2.0;
+        double hpWidth = (double) BASE_HP_BAR_WIDTH * Math.max(0, base.getHp()) / BASE_HP;
+        gc.setFill(Color.web("#222"));
+        gc.fillRect(barX - 2, BASE_HP_BAR_Y - 2, BASE_HP_BAR_WIDTH + 4, BASE_HP_BAR_HEIGHT + 4);
+        gc.setFill(base.getTeam() == Team.RED ? Color.web("#FF0000") : Color.web("#3B82F6"));
+        gc.fillRect(barX, BASE_HP_BAR_Y, hpWidth, BASE_HP_BAR_HEIGHT);
     }
 
     private void drawHpBar(GraphicsContext gc, Unit unit) {
@@ -86,7 +110,7 @@ public class GameRenderer {
         } else {
             gc.setFill(Color.web("#3B82F6"));
         }
-        gc.fillRect(barX, barY, HP_BAR_WIDTH * unit.getHp() / MAX_HP, HP_BAR_HEIGHT);
+        gc.fillRect(barX, barY, HP_BAR_WIDTH * unit.getHp() / unit.getType().getHp(), HP_BAR_HEIGHT);
     }
 
     private void drawScene(GraphicsContext gc) {
@@ -106,8 +130,8 @@ public class GameRenderer {
         gc.restore();
     }
 
-    private Image loadImage(String path) {
-        try (InputStream in = getClass().getResourceAsStream(path)) {
+    public static Image loadImage(String path) {
+        try (InputStream in = GameRenderer.class.getResourceAsStream(path)) {
             if (in == null) {
                 throw new IllegalStateException("Не найден ресурс: " + path);
             }

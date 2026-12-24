@@ -10,6 +10,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import ru.itis.chronofront.client.render.GameRenderer;
 import ru.itis.chronofront.common.Team;
+import ru.itis.chronofront.common.UnitType;
 import ru.itis.chronofront.server.GameWorld;
 
 import static ru.itis.chronofront.client.render.GameRenderer.HEIGHT;
@@ -31,8 +32,9 @@ public class ClientApp extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         Canvas canvas = new Canvas(WIDTH, HEIGHT);
-        StackPane root = new StackPane(canvas);
-        Scene scene = new Scene(root);
+        HudPane hud = new HudPane(type -> gameWorld.spawnUnit(Team.BLUE, type));
+        StackPane root = new StackPane(canvas, hud);
+        Scene scene = new Scene(root, WIDTH, HEIGHT);
         canvas.widthProperty().bind(scene.widthProperty());
         canvas.heightProperty().bind(scene.heightProperty());
         primaryStage.setMinWidth(640);
@@ -53,11 +55,17 @@ public class ClientApp extends Application {
             if (event.getCode() == KeyCode.RIGHT || event.getCode() == KeyCode.D) {
                 rightPressed = true;
             }
-            if (event.getCode() == KeyCode.DIGIT1) {
-                gameWorld.spawnUnit(Team.BLUE);
+            if (event.getCode() == KeyCode.DIGIT5) {
+                gameWorld.spawnUnit(Team.RED, UnitType.HOPLITE);
             }
-            if (event.getCode() == KeyCode.DIGIT2) {
-                gameWorld.spawnUnit(Team.RED);
+            if (event.getCode() == KeyCode.DIGIT6) {
+                gameWorld.spawnUnit(Team.RED, UnitType.ARCHER);
+            }
+            if (event.getCode() == KeyCode.DIGIT7) {
+                gameWorld.spawnUnit(Team.RED, UnitType.HORSE_ARCHER);
+            }
+            if (event.getCode() == KeyCode.DIGIT8) {
+                gameWorld.spawnUnit(Team.RED, UnitType.CHARIOT);
             }
             if(event.getCode() == KeyCode.F11){
                 primaryStage.setFullScreen(!primaryStage.isFullScreen());
@@ -86,7 +94,7 @@ public class ClientApp extends Application {
                 lastTime = now;
 
                 update(dt);
-                renderer.render(gc, gameWorld.getUnits(), cameraX);
+                renderer.render(gc, gameWorld.getUnits(), gameWorld.getBlueBase(), gameWorld.getRedBase(), cameraX);
             }
         };
         timer.start();

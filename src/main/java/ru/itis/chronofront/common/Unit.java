@@ -3,7 +3,6 @@ package ru.itis.chronofront.common;
 
 import lombok.*;
 
-import java.util.Optional;
 
 @Getter
 @Setter
@@ -12,8 +11,10 @@ import java.util.Optional;
 @NoArgsConstructor
 @Builder
 public class Unit {
+
     private long id;
     private Team team;
+    private UnitType type;
     private double x;
     private int hp;
     private UnitState state;
