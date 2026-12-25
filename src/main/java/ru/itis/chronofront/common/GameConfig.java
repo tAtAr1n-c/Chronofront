@@ -23,6 +23,8 @@ public final class GameConfig {
 
     public static final int MAX_QUEUE = 5;
 
+    public static final int PORT = 5555;
+
 
 
 
