@@ -1,6 +1,8 @@
 package ru.itis.chronofront.server;
 
+import lombok.Synchronized;
 import ru.itis.chronofront.common.MessageType;
+import ru.itis.chronofront.common.Team;
 import ru.itis.chronofront.common.UnitType;
 
 import java.io.BufferedInputStream;
@@ -16,8 +18,12 @@ public class ClientHandler implements Runnable {
     private DataInputStream in;
     private DataOutputStream out;
 
-    public ClientHandler(Socket socket) {
+    private final RoomManager roomManager;
+    private Room room;
+
+    public ClientHandler(Socket socket, RoomManager roomManager) {
         this.socket = socket;
+        this.roomManager = roomManager;
     }
 
     @Override
@@ -38,10 +44,28 @@ public class ClientHandler implements Runnable {
 
     private void handleMessage(MessageType type) throws IOException {
         switch (type) {
-            case CREATE_ROOM -> System.out.println("Создать комнату");
+            case CREATE_ROOM -> {
+                if(room != null){
+                    sendRejected("Вы уже в комнате");
+                    return;
+                }
+                room = roomManager.createRoom(this);
+                sendRoomCreated(room.getCode());
+            }
             case JOIN_ROOM -> {
                 String code = in.readUTF();
-                System.out.println("Войти в комнату " + code);
+                if(room != null){
+                    sendRejected("Вы уже в комнате");
+                    return;
+                }
+                Room joined = roomManager.joinRoom(code, this);
+                if(joined == null){
+                    sendRejected("Комната не найдена или уже заполнена");
+                }else{
+                    room = joined;
+                    room.getBluePlayer().sendGameStart(Team.BLUE);
+                    sendGameStart(Team.RED);
+                }
             }
             case BUY_UNIT -> {
                 UnitType unitType = UnitType.values()[in.readByte()];
@@ -55,8 +79,32 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    @Synchronized
+    private void sendRoomCreated(String code) throws IOException {
+        out.writeByte(MessageType.ROOM_CREATED.ordinal());
+        out.writeUTF(code);
+        out.flush();
+    }
+
+    @Synchronized
+    private void sendGameStart(Team team) throws IOException {
+        out.writeByte(MessageType.GAME_START.ordinal());
+        out.writeByte(team.ordinal());
+        out.flush();
+    }
+
+    @Synchronized
+    private void sendRejected(String reason) throws IOException {
+        out.writeByte(MessageType.REJECTED.ordinal());
+        out.writeUTF(reason);
+        out.flush();
+    }
+
     private void close() {
         try {
+            if(room != null){
+                roomManager.removeRoom(room);
+            }
             socket.close();
         } catch (IOException e) {
             e.printStackTrace();
