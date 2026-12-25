@@ -26,3 +26,58 @@
     -fx-background-color: #3b82f6;
     -fx-text-fill: white;
 }
+
+.unit-card:disabled {
+    -fx-opacity: 0.45;
+}
+
+.resources {
+    -fx-padding: 10;
+}
+
+.gold-label, .xp-label {
+    -fx-padding: 5 12 5 12;
+    -fx-background-color: rgba(28, 32, 40, 0.88);
+    -fx-background-radius: 6;
+    -fx-font-size: 15;
+    -fx-font-weight: bold;
+}
+
+.gold-label {
+    -fx-text-fill: #ffd257;
+}
+
+.xp-label {
+    -fx-text-fill: #8fd0f2;
+}
+
+.queue {
+    -fx-padding: 0 0 0 10;
+}
+
+.queue-slot {
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-background-color: rgba(28, 32, 40, 0.75);
+    -fx-background-radius: 4;
+    -fx-border-color: #4a5262;
+    -fx-border-radius: 4;
+}
+
+.build-progress {
+    -fx-pref-height: 8;
+    -fx-min-height: 8;
+}
+
+.build-progress > .track {
+    -fx-background-color: #222222;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+}
+
+.build-progress > .bar {
+    -fx-background-color: #ffd257;
+    -fx-background-insets: 1;
+    -fx-background-radius: 3;
+    -fx-padding: 3;
+}

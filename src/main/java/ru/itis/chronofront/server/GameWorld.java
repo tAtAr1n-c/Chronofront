@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
+import ru.itis.chronofront.common.UnitType;
 import static ru.itis.chronofront.common.GameConfig.*;
 
 public class GameWorld {
@@ -22,7 +23,10 @@ public class GameWorld {
     private Base blueBase = new Base(Team.BLUE, BASE_HP);
     @Getter
     private Team winner = null;
-
+    @Getter
+    private Player redPlayer = new Player(Team.RED, START_GOLD, 0, 0);
+    @Getter
+    private Player bluePlayer = new Player(Team.BLUE, START_GOLD, 0, 0);
 
 
     public void spawnUnit(Team team, UnitType type){
@@ -38,8 +42,36 @@ public class GameWorld {
                 .stateTime(0)
                 .build());
     }
+
+    public boolean buyUnit(Team team, UnitType type){
+        Player player = team == Team.BLUE ? bluePlayer : redPlayer;
+        if(player.getGold() < type.getCost() || player.getQueue().size() >= MAX_QUEUE) return false;
+        player.setGold(player.getGold() - type.getCost());
+        if(player.getQueue().isEmpty()){
+            player.setBuildTimer(type.getRole().getBuildTime());
+        }
+        player.getQueue().add(type);
+        return true;
+    }
+
+
+    public void updateQueue(Player player, double dt){
+        if(player.getQueue().isEmpty()) return;
+        else player.setBuildTimer(player.getBuildTimer() - dt);
+        if(player.getBuildTimer() <= 0){
+            spawnUnit(player.getTeam(), player.getQueue().poll());
+            if(player.getQueue().peek() != null){
+                player.setBuildTimer(player.getQueue().peek().getRole().getBuildTime());
+            }
+        }
+
+    }
     public void update(double dt){
         if(winner != null){return;}
+        redPlayer.setGold(redPlayer.getGold() + GOLD_PER_SECOND * dt);
+        updateQueue(redPlayer, dt);
+        bluePlayer.setGold(bluePlayer.getGold() + GOLD_PER_SECOND * dt);
+        updateQueue(bluePlayer, dt);
         for (Unit unit : units) {
             unit.setStateTime(unit.getStateTime() + dt);
             if (unit.getState() == UnitState.DEAD) continue;
@@ -69,8 +101,11 @@ public class GameWorld {
             }
         }
         for (Unit unit : units) {
-            if (unit.getHp() <= 0) {
+            if (unit.getHp() <= 0 && unit.getState() != UnitState.DEAD) {
+                Player unitWinner = unit.getTeam() == Team.BLUE ? redPlayer : bluePlayer;
                 unit.setState(UnitState.DEAD);
+                unitWinner.setGold(unitWinner.getGold() + unit.getType().getCost() * KILL_REWARD);
+                unitWinner.setXp(unitWinner.getXp() + unit.getType().getCost());
             }
         }
         if(redBase.getHp() <= 0) {winner = Team.BLUE;}

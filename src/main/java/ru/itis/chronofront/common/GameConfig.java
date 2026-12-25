@@ -17,6 +17,14 @@ public final class GameConfig {
 
     public static final int BASE_HP = 1000;
 
+    public static final int START_GOLD = 200;
+    public static final int GOLD_PER_SECOND = 4;
+    public static final double KILL_REWARD = 0.6;
+
+    public static final int MAX_QUEUE = 5;
+
+
+
 
 
     private GameConfig() {}

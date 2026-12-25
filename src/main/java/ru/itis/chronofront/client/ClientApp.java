@@ -32,7 +32,7 @@ public class ClientApp extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         Canvas canvas = new Canvas(WIDTH, HEIGHT);
-        HudPane hud = new HudPane(type -> gameWorld.spawnUnit(Team.BLUE, type));
+        HudPane hud = new HudPane(type -> gameWorld.buyUnit(Team.BLUE, type));
         StackPane root = new StackPane(canvas, hud);
         Scene scene = new Scene(root, WIDTH, HEIGHT);
         canvas.widthProperty().bind(scene.widthProperty());
@@ -94,6 +94,7 @@ public class ClientApp extends Application {
                 lastTime = now;
 
                 update(dt);
+                hud.update(gameWorld.getBluePlayer());
                 renderer.render(gc, gameWorld.getUnits(), gameWorld.getBlueBase(), gameWorld.getRedBase(), cameraX);
             }
         };
