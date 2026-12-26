@@ -19,6 +19,7 @@ import javafx.scene.shape.Circle;
 import ru.itis.chronofront.client.render.GameRenderer;
 import ru.itis.chronofront.common.Age;
 import ru.itis.chronofront.common.Player;
+import ru.itis.chronofront.common.Team;
 import ru.itis.chronofront.common.UnitType;
 
 import java.util.ArrayList;
@@ -40,9 +41,11 @@ public class HudPane extends BorderPane {
     private final List<ImageView> queueIcons = new ArrayList<>();
     private final ProgressBar buildProgress = new ProgressBar(0);
     private final Map<UnitType, Image> unitImages = new EnumMap<>(UnitType.class);
+    private final Team team;
     private final Consumer<UnitType> onBuyUnit;
 
-    public HudPane(Consumer<UnitType> onBuyUnit) {
+    public HudPane(Team team, Consumer<UnitType> onBuyUnit) {
+        this.team = team;
         this.onBuyUnit = onBuyUnit;
         getStylesheets().add(HudPane.class.getResource("/styles/hud.css").toExternalForm());
 
@@ -68,7 +71,7 @@ public class HudPane extends BorderPane {
         xpLabel.setText("Опыт " + player.getXp());
         for (Node card : unitCards.getChildren()) {
             UnitType type = (UnitType) card.getUserData();
-            card.setDisable(player.getGold() < type.getCost());
+            card.setDisable(player.getGold() < type.getCost() || player.getQueue().size() >= MAX_QUEUE);
         }
         updateQueue(player);
     }
@@ -105,8 +108,9 @@ public class HudPane extends BorderPane {
     }
 
     private Image getUnitImage(UnitType type) {
+        String color = team == Team.BLUE ? "_blue.png" : "_red.png";
         return unitImages.computeIfAbsent(type, t ->
-                GameRenderer.loadImage("/sprites/" + t.getAge().getFolder() + "/" + t.getSprite() + "_blue.png"));
+                GameRenderer.loadImage("/sprites/" + t.getAge().getFolder() + "/" + t.getSprite() + color));
     }
 
     private ImageView createIcon(Image image) {

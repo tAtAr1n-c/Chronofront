@@ -74,8 +74,8 @@ public class GameRenderer {
 
         drawScene(gc);
         gc.translate(-cameraX, 0);
-        drawMirrored(gc);
-        gc.drawImage(base, 0, 0, 96, 96, BLUE_BASE_X, GROUND_Y - 93 * SCALE, 96 * SCALE, 96 * SCALE);
+        drawMirrored(gc, red);
+        gc.drawImage(base, getBaseFrame(blue) * 96, 0, 96, 96, BLUE_BASE_X, GROUND_Y - 93 * SCALE, 96 * SCALE, 96 * SCALE);
         drawBaseHpBar(gc, blue, BLUE_BASE_X);
         drawBaseHpBar(gc, red, RED_BASE_X);
 
@@ -122,11 +122,19 @@ public class GameRenderer {
         gc.fillRect(0, GROUND_Y, WIDTH, 3);
     }
 
-    private void drawMirrored(GraphicsContext gc) {
+    private int getBaseFrame(Base base) {
+        double hp = (double) base.getHp() / BASE_HP;
+        if (hp > 0.66) return 0;
+        if (hp > 0.33) return 1;
+        if (hp > 0) return 2;
+        return 3;
+    }
+
+    private void drawMirrored(GraphicsContext gc, Base red) {
         gc.save();
         gc.translate(RED_BASE_X + 96 * SCALE, GROUND_Y - 93 * SCALE);
         gc.scale(-1, 1);
-        gc.drawImage(redBase, 0, 0, 96, 96, 0, 0, 96 * SCALE, 96 * SCALE);
+        gc.drawImage(redBase, getBaseFrame(red) * 96, 0, 96, 96, 0, 0, 96 * SCALE, 96 * SCALE);
         gc.restore();
     }
 

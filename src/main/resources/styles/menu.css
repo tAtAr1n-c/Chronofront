@@ -1,0 +1,40 @@
+.menu {
+    -fx-padding: 24;
+    -fx-min-width: 300;
+    -fx-background-color: rgba(28, 32, 40, 0.92);
+    -fx-background-radius: 10;
+}
+
+.menu .label {
+    -fx-text-fill: #c3cad6;
+}
+
+.menu .title {
+    -fx-font-size: 28;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffd257;
+}
+
+.menu .message {
+    -fx-font-size: 16;
+    -fx-text-fill: white;
+}
+
+.menu .text-field {
+    -fx-background-color: #3a4150;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #8a93a5;
+    -fx-padding: 8;
+}
+
+.menu .button {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.menu .button:hover {
+    -fx-background-color: #5b98f8;
+}

@@ -2,6 +2,7 @@ package ru.itis.chronofront.client;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -9,44 +10,47 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import ru.itis.chronofront.client.render.GameRenderer;
+import ru.itis.chronofront.common.Base;
 import ru.itis.chronofront.common.Team;
 import ru.itis.chronofront.common.UnitType;
-import ru.itis.chronofront.server.GameWorld;
+
+import java.io.IOException;
 
 import static ru.itis.chronofront.client.render.GameRenderer.HEIGHT;
 import static ru.itis.chronofront.client.render.GameRenderer.WIDTH;
+import static ru.itis.chronofront.common.GameConfig.BASE_HP;
 import static ru.itis.chronofront.common.GameConfig.WORLD_WIDTH;
 
-public class ClientApp extends Application {
+public class ClientApp extends Application implements ServerListener {
 
     private static final int CAMERA_SPEED = 600;
 
-    private double cameraX;
+    private final Canvas canvas = new Canvas(WIDTH, HEIGHT);
+    private final MenuPane menu = new MenuPane(this::createRoom, this::joinRoom);
+    private final StackPane root = new StackPane(canvas, menu);
+    private HudPane hud;
 
+    private ServerConnection connection;
+    private Team team;
+    private GameState state = GameState.builder()
+            .blueBase(new Base(Team.BLUE, BASE_HP))
+            .redBase(new Base(Team.RED, BASE_HP))
+            .build();
+
+    private double cameraX;
     private boolean leftPressed;
     private boolean rightPressed;
 
-    private GameWorld gameWorld = new GameWorld();
-    private GameRenderer renderer;
-
     @Override
-    public void start(Stage primaryStage) throws Exception {
-        Canvas canvas = new Canvas(WIDTH, HEIGHT);
-        HudPane hud = new HudPane(type -> gameWorld.buyUnit(Team.BLUE, type));
-        StackPane root = new StackPane(canvas, hud);
+    public void start(Stage primaryStage) {
         Scene scene = new Scene(root, WIDTH, HEIGHT);
         canvas.widthProperty().bind(scene.widthProperty());
         canvas.heightProperty().bind(scene.heightProperty());
         primaryStage.setMinWidth(640);
         primaryStage.setMinHeight(360);
         primaryStage.setTitle("Chronofront");
-
         primaryStage.setScene(scene);
         primaryStage.show();
-
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        gc.setImageSmoothing(false);
-        renderer = new GameRenderer();
 
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.LEFT || event.getCode() == KeyCode.A) {
@@ -55,19 +59,7 @@ public class ClientApp extends Application {
             if (event.getCode() == KeyCode.RIGHT || event.getCode() == KeyCode.D) {
                 rightPressed = true;
             }
-            if (event.getCode() == KeyCode.DIGIT5) {
-                gameWorld.spawnUnit(Team.RED, UnitType.HOPLITE);
-            }
-            if (event.getCode() == KeyCode.DIGIT6) {
-                gameWorld.spawnUnit(Team.RED, UnitType.ARCHER);
-            }
-            if (event.getCode() == KeyCode.DIGIT7) {
-                gameWorld.spawnUnit(Team.RED, UnitType.HORSE_ARCHER);
-            }
-            if (event.getCode() == KeyCode.DIGIT8) {
-                gameWorld.spawnUnit(Team.RED, UnitType.CHARIOT);
-            }
-            if(event.getCode() == KeyCode.F11){
+            if (event.getCode() == KeyCode.F11) {
                 primaryStage.setFullScreen(!primaryStage.isFullScreen());
             }
         });
@@ -81,6 +73,10 @@ public class ClientApp extends Application {
             }
         });
 
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        gc.setImageSmoothing(false);
+        GameRenderer renderer = new GameRenderer();
+
         AnimationTimer timer = new AnimationTimer() {
 
             long lastTime = 0;
@@ -93,27 +89,125 @@ public class ClientApp extends Application {
                 double dt = (now - lastTime) / 1_000_000_000.0;
                 lastTime = now;
 
-                update(dt);
-                hud.update(gameWorld.getBluePlayer());
-                renderer.render(gc, gameWorld.getUnits(), gameWorld.getBlueBase(), gameWorld.getRedBase(), cameraX);
+                if (hud != null) {
+                    moveCamera(dt);
+                }
+                renderer.render(gc, state.getUnits(), state.getBlueBase(), state.getRedBase(), cameraX);
             }
         };
         timer.start();
     }
 
-    private void update(double dt) {
+    @Override
+    public void stop() {
+        disconnect();
+    }
+
+    private void moveCamera(double dt) {
         if (leftPressed) {
             cameraX -= CAMERA_SPEED * dt;
         }
         if (rightPressed) {
             cameraX += CAMERA_SPEED * dt;
         }
-        if (cameraX < 0) {
-            cameraX = 0;
+        cameraX = Math.max(0, Math.min(cameraX, WORLD_WIDTH - WIDTH));
+    }
+
+    private void createRoom() {
+        try {
+            connect();
+            connection.createRoom();
+        } catch (IOException e) {
+            menu.showMessage("Нет связи с сервером");
         }
-        if (cameraX > WORLD_WIDTH - WIDTH) {
-            cameraX = WORLD_WIDTH - WIDTH;
+    }
+
+    private void joinRoom() {
+        if (menu.getCode().isEmpty()) {
+            menu.showMessage("Введите код комнаты");
+            return;
         }
-        gameWorld.update(dt);
+        try {
+            connect();
+            connection.joinRoom(menu.getCode());
+        } catch (IOException e) {
+            menu.showMessage("Нет связи с сервером");
+        }
+    }
+
+    private void buyUnit(UnitType type) {
+        try {
+            connection.buyUnit(type);
+        } catch (IOException e) {
+            showMenu("Связь с сервером потеряна");
+        }
+    }
+
+    private void connect() throws IOException {
+        disconnect();
+        connection = new ServerConnection(menu.getHost());
+        connection.start(this);
+    }
+
+    private void disconnect() {
+        if (connection != null) {
+            connection.close();
+            connection = null;
+        }
+    }
+
+    private void showMenu(String message) {
+        disconnect();
+        hud = null;
+        menu.showMessage(message);
+        root.getChildren().setAll(canvas, menu);
+    }
+
+    @Override
+    public void onRoomCreated(String code) {
+        Platform.runLater(() -> menu.showMessage("Код комнаты: " + code + "\nЖдём соперника..."));
+    }
+
+    @Override
+    public void onGameStart(Team team) {
+        Platform.runLater(() -> {
+            this.team = team;
+            cameraX = team == Team.BLUE ? 0 : WORLD_WIDTH - WIDTH;
+            hud = new HudPane(team, this::buyUnit);
+            root.getChildren().setAll(canvas, hud);
+        });
+    }
+
+    @Override
+    public void onSnapshot(GameState state) {
+        Platform.runLater(() -> {
+            this.state = state;
+            if (hud != null) {
+                hud.update(state.getPlayer());
+            }
+        });
+    }
+
+    @Override
+    public void onRejected(String reason) {
+        Platform.runLater(() -> menu.showMessage(reason));
+    }
+
+    @Override
+    public void onGameOver(Team winner) {
+        Platform.runLater(() -> showMenu(winner == team ? "Победа!" : "Поражение"));
+    }
+
+    @Override
+    public void onChat(String text) {
+    }
+
+    @Override
+    public void onDisconnected() {
+        Platform.runLater(() -> {
+            if (connection != null) {
+                showMenu("Связь с сервером потеряна");
+            }
+        });
     }
 }
