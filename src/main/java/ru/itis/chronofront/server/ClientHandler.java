@@ -2,7 +2,9 @@ package ru.itis.chronofront.server;
 
 import lombok.Synchronized;
 import ru.itis.chronofront.common.MessageType;
+import ru.itis.chronofront.common.Player;
 import ru.itis.chronofront.common.Team;
+import ru.itis.chronofront.common.Unit;
 import ru.itis.chronofront.common.UnitType;
 
 import java.io.BufferedInputStream;
@@ -20,6 +22,8 @@ public class ClientHandler implements Runnable {
 
     private final RoomManager roomManager;
     private Room room;
+
+    private Team team;
 
     public ClientHandler(Socket socket, RoomManager roomManager) {
         this.socket = socket;
@@ -50,6 +54,7 @@ public class ClientHandler implements Runnable {
                     return;
                 }
                 room = roomManager.createRoom(this);
+                team = Team.BLUE;
                 sendRoomCreated(room.getCode());
             }
             case JOIN_ROOM -> {
@@ -63,13 +68,21 @@ public class ClientHandler implements Runnable {
                     sendRejected("Комната не найдена или уже заполнена");
                 }else{
                     room = joined;
+                    team = Team.RED;
                     room.getBluePlayer().sendGameStart(Team.BLUE);
                     sendGameStart(Team.RED);
+                    room.start();
                 }
             }
             case BUY_UNIT -> {
                 UnitType unitType = UnitType.values()[in.readByte()];
-                System.out.println("Купить " + unitType);
+                if(room == null || !room.isFull()){
+                    sendRejected("Бой ещё не начался");
+                    return;
+                }
+                if(!room.buyUnit(team, unitType)){
+                    sendRejected("Не хватает золота или очередь заполнена");
+                }
             }
             case CHAT -> {
                 String text = in.readUTF();
@@ -77,6 +90,32 @@ public class ClientHandler implements Runnable {
             }
             default -> throw new IOException("Клиент не может прислать " + type);
         }
+    }
+
+    @Synchronized
+    public void sendSnapshot(GameWorld gameWorld) throws IOException {
+        Player player = team == Team.BLUE ? gameWorld.getBluePlayer() : gameWorld.getRedPlayer();
+        out.writeByte(MessageType.SNAPSHOT.ordinal());
+        out.writeInt(gameWorld.getBlueBase().getHp());
+        out.writeInt(gameWorld.getRedBase().getHp());
+        out.writeInt((int) player.getGold());
+        out.writeInt(player.getXp());
+        out.writeDouble(player.getBuildTimer());
+        out.writeByte(player.getQueue().size());
+        for (UnitType type : player.getQueue()) {
+            out.writeByte(type.ordinal());
+        }
+        out.writeInt(gameWorld.getUnits().size());
+        for (Unit unit : gameWorld.getUnits()) {
+            out.writeLong(unit.getId());
+            out.writeByte(unit.getTeam().ordinal());
+            out.writeByte(unit.getType().ordinal());
+            out.writeDouble(unit.getX());
+            out.writeInt(unit.getHp());
+            out.writeByte(unit.getState().ordinal());
+            out.writeDouble(unit.getStateTime());
+        }
+        out.flush();
     }
 
     @Synchronized
@@ -104,6 +143,7 @@ public class ClientHandler implements Runnable {
         try {
             if(room != null){
                 roomManager.removeRoom(room);
+                room.stop();
             }
             socket.close();
         } catch (IOException e) {
