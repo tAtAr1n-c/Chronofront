@@ -73,6 +73,17 @@ public class Room {
     }
 
     @Synchronized
+    public void sendChat(Team team, String message){
+        ClientHandler opponent = team == Team.BLUE ? redPlayer : bluePlayer;
+        try{
+            opponent.sendChat(message);
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+
+
+    }
+    @Synchronized
     public void playerLeft(Team team){
         if(!running) return;
         stop();

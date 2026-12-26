@@ -86,7 +86,9 @@ public class ClientHandler implements Runnable {
             }
             case CHAT -> {
                 String text = in.readUTF();
-                System.out.println("Чат: " + text);
+                if(room != null && room.isFull()){
+                    room.sendChat(team, text);
+                }
             }
             default -> throw new IOException("Клиент не может прислать " + type);
         }
@@ -144,6 +146,13 @@ public class ClientHandler implements Runnable {
     private void sendRejected(String reason) throws IOException {
         out.writeByte(MessageType.REJECTED.ordinal());
         out.writeUTF(reason);
+        out.flush();
+    }
+
+    @Synchronized
+    public void sendChat(String message) throws IOException {
+        out.writeByte(MessageType.CHAT.ordinal());
+        out.writeUTF(message);
         out.flush();
     }
 
