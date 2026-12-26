@@ -118,6 +118,7 @@ public class ClientHandler implements Runnable {
         out.flush();
     }
 
+
     @Synchronized
     private void sendRoomCreated(String code) throws IOException {
         out.writeByte(MessageType.ROOM_CREATED.ordinal());
@@ -133,6 +134,13 @@ public class ClientHandler implements Runnable {
     }
 
     @Synchronized
+    public void sendGameEnd(Team team) throws IOException {
+        out.writeByte(MessageType.GAME_OVER.ordinal());
+        out.writeByte(team.ordinal());
+        out.flush();
+    }
+
+    @Synchronized
     private void sendRejected(String reason) throws IOException {
         out.writeByte(MessageType.REJECTED.ordinal());
         out.writeUTF(reason);
@@ -143,7 +151,7 @@ public class ClientHandler implements Runnable {
         try {
             if(room != null){
                 roomManager.removeRoom(room);
-                room.stop();
+                room.playerLeft(team);
             }
             socket.close();
         } catch (IOException e) {

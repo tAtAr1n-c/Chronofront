@@ -52,17 +52,37 @@ public class Room {
     }
     @Synchronized
     private void tick(double dt){
+        if(!running) return;
         gameWorld.update(dt);
         try {
             bluePlayer.sendSnapshot(gameWorld);
             redPlayer.sendSnapshot(gameWorld);
+            Team winner = gameWorld.getWinner();
+            if(winner != null){
+                bluePlayer.sendGameEnd(winner);
+                redPlayer.sendGameEnd(winner);
+                stop();
+            }
         } catch (IOException e) {
-            stop();
+            e.printStackTrace();
         }
     }
     @Synchronized
     public boolean buyUnit(Team team, UnitType type){
         return gameWorld.buyUnit(team, type);
+    }
+
+    @Synchronized
+    public void playerLeft(Team team){
+        if(!running) return;
+        stop();
+        ClientHandler opponent = team == Team.BLUE ? redPlayer : bluePlayer;
+        Team winner = team == Team.BLUE ? Team.RED : Team.BLUE;
+        try {
+            opponent.sendGameEnd(winner);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 
