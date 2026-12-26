@@ -1,0 +1,38 @@
+.chat {
+    -fx-padding: 10 10 0 0;
+}
+
+.chat .text-area {
+    -fx-background-color: rgba(28, 32, 40, 0.55);
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 13;
+    -fx-padding: 2;
+}
+
+.chat .text-area .content {
+    -fx-background-color: transparent;
+}
+
+.chat .text-area .scroll-pane {
+    -fx-background-color: transparent;
+    -fx-hbar-policy: never;
+    -fx-vbar-policy: never;
+}
+
+.chat .text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.chat .text-field {
+    -fx-background-color: rgba(28, 32, 40, 0.88);
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #8a93a5;
+    -fx-font-size: 13;
+}
+
+.chat .text-field:focused {
+    -fx-border-color: #3b82f6;
+    -fx-border-radius: 6;
+}

@@ -3,9 +3,11 @@ package ru.itis.chronofront.client;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
@@ -28,6 +30,7 @@ public class ClientApp extends Application implements ServerListener {
     private final Canvas canvas = new Canvas(WIDTH, HEIGHT);
     private final MenuPane menu = new MenuPane(this::createRoom, this::joinRoom);
     private final StackPane root = new StackPane(canvas, menu);
+    private ChatPane chat;
     private HudPane hud;
 
     private ServerConnection connection;
@@ -53,6 +56,7 @@ public class ClientApp extends Application implements ServerListener {
         primaryStage.show();
 
         scene.setOnKeyPressed(event -> {
+            if(scene.getFocusOwner() instanceof TextField) return;
             if (event.getCode() == KeyCode.LEFT || event.getCode() == KeyCode.A) {
                 leftPressed = true;
             }
@@ -149,6 +153,13 @@ public class ClientApp extends Application implements ServerListener {
         connection.start(this);
     }
 
+    public void sendChat(String text){
+        try{
+            connection.sendChat(text);
+        }catch (IOException e){
+            showMenu("Связь с сервером потеряна");
+        }
+    }
     private void disconnect() {
         if (connection != null) {
             connection.close();
@@ -174,7 +185,9 @@ public class ClientApp extends Application implements ServerListener {
             this.team = team;
             cameraX = team == Team.BLUE ? 0 : WORLD_WIDTH - WIDTH;
             hud = new HudPane(team, this::buyUnit);
-            root.getChildren().setAll(canvas, hud);
+            chat = new ChatPane(this::sendChat);
+            StackPane.setAlignment(chat, Pos.TOP_RIGHT);
+            root.getChildren().setAll(canvas, hud, chat);
         });
     }
 
@@ -200,6 +213,7 @@ public class ClientApp extends Application implements ServerListener {
 
     @Override
     public void onChat(String text) {
+        Platform.runLater(() -> chat.addMessage("Соперник: " + text));
     }
 
     @Override
